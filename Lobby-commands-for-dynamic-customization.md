@@ -9,36 +9,36 @@ These commands could be useful, for instance, if we want to let the last singlet
 **TARGET_USERS_PER_ROOM** = 4
 
 * The target or ideal number of users per room. 
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyTargetUsers/TARGET_NUMBER`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyTargetUsers/4`
+* Command: `curl -X PUT SERVER_ADDRESS/targetUsers/TARGET_NUMBER`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/targetUsers/4`
 
 **MIN_USERS_PER_ROOM** = 2
 
 * The minimum number of users to be assigned to a room.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyMinUsers/MIN_USERS`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyMinUsers/2`
+* Command: `curl -X PUT SERVER_ADDRESS/minUsers/MIN_USERS`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/minUsers/2`
 * Note: If you change this value to, e.g., '1' for a particular situation, remember to set it back. '2' is a good default value.
 
 **MAX_USERS_PER_ROOM** = 5
 
 * The maximum number or users to be assigned to a room.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyMaxUsers/MAX_USERS`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyMaxUsers/5`
+* Command: `curl -X PUT SERVER_ADDRESS/maxUsers/MAX_USERS`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/maxUsers/5`
  
 **nextRoomNum** = (varies widely)
 
 * The room number to be assigned to the next room.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyRoomNum/NEXT_ROOM_NUMBER`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyRoomNum/2000`
+* Command: `curl -X PUT SERVER_ADDRESS/roomNum/NEXT_ROOM_NUMBER`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/roomNum/2000`
  
 **Delete a Room** -- Use with great caution. 
 
 * Deletes a room along with the room's users, from the Lobby database. The primary reason to delete a room is so that Lobby can re-assign the room's users to a different room in the near term. **Note**: The users must also be deleted within the Kubernetes system before they try to login again in order for re-assignment to work. Over a longer term -- currently, 130 minutes -- Lobby will delete the room and its users from its database anyway so that users can be reassigned. Before a room has been deleted from the Lobby database, Lobby will reassign users to the same room where they were previously assigned in order to handle users logging out and back in again while their session is in progress.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyDeleteRoom/<roomname>`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyDeleteRoom/room9070`. The \<roomname\> value is the name that Lobby uses, which is the suffix of the longer room name that the Sail() server uses. E.g., for Lobby room name `room9070`, the Sail() server might use room name `ope-learn-domain-ana-ucm5hl6q-room9070`. 
+* Command: `curl -X PUT SERVER_ADDRESS/deleteRoom/<roomname>`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room9070`. The \<roomname\> value is the name that Lobby uses, which is the suffix of the longer room name that the Sail() server uses. E.g., for Lobby room name `room9070`, the Sail() server might use room name `ope-learn-domain-ana-ucm5hl6q-room9070`. 
 * Sample for deleting a room -- say, opesession name 'ope-learn-practice-7mfej2fo-room1000' -- on both the Kubernetes system and Lobby:
     * `kubectl delete opesession ope-learn-practice-7mfej2fo-room1000`
-    * `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyDeleteRoom/room1000`
+    * `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room1000`
  
 
  
