@@ -6,20 +6,20 @@ These commands could be useful, for instance, if we want to let the last singlet
 
 
 ## ROOM ALLOCATION
-**TARGET_USERS_PER_ROOM** = 4
+**TARGET_USERS_PER_ROOM** = `4`
 
 * The target or ideal number of users per room. 
 * Command: `curl -X PUT SERVER_ADDRESS/targetUsers/TARGET_NUMBER`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/targetUsers/4`
 
-**MIN_USERS_PER_ROOM** = 2
+**MIN_USERS_PER_ROOM** = `2`
 
 * The minimum number of users to be assigned to a room.
 * Command: `curl -X PUT SERVER_ADDRESS/minUsers/MIN_USERS`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/minUsers/2`
 * Note: If you change this value to, e.g., '1' for a particular situation, remember to set it back. '2' is a good default value.
 
-**MAX_USERS_PER_ROOM** = 5
+**MAX_USERS_PER_ROOM** = `5`
 
 * The maximum number or users to be assigned to a room.
 * Command: `curl -X PUT SERVER_ADDRESS/maxUsers/MAX_USERS`
@@ -45,14 +45,14 @@ These commands could be useful, for instance, if we want to let the last singlet
 **Delete a User** -- Use with great caution. 
 
 * Deletes a user from the Lobby database. The primary reason to delete a user is so that Lobby can re-assign the user to a different room in the near term. **Note**: The user must also be deleted within the Kubernetes system before the user tries to login again in order for re-assignment to take work. Over a longer term -- currently, 120 minutes -- Lobby will delete the user from its database anyway so that the user can be reassigned. Before a user has been deleted from the Lobby database, Lobby will reassign a user to the same room where they were previously assigned in order to handle a user logging out and back in again while their session is in progress.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyDeleteUser/<username>`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyDeleteUser/user000-at-andrew-cmu-edu`.
+* Command: `curl -X PUT SERVER_ADDRESS/deleteUser/<username>`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteUser/user000-at-andrew-cmu-edu`.
  
-**Update module slug** 
+**Update module slug** = (varies widely)
 
 * Changes the module slug used for new room assignments. The module slug value is typically unique for each activity and semester.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyModuleSlug/<module slug>`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyModuleSlug/ope-learn-domain-ana-ucm5hl6q`.
+* Command: `curl -X PUT SERVER_ADDRESS/moduleSlug/<module slug>`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/moduleSlug/ope-learn-domain-ana-ucm5hl6q`.
 
 
 ***
@@ -61,24 +61,55 @@ These commands could be useful, for instance, if we want to let the last singlet
 ## TIME CONSTANTS
 ### All times are in seconds.
 
-**MAX_WAIT_TIME_FOR_SUBOPTIMAL_ASSIGNMENT** = 30
+**MAX_WAIT_TIME_FOR_SUBOPTIMAL_ASSIGNMENT** = `30`
 
 * The maximum amount of time a user will wait before being assigned suboptimally if such an assignment is possible. A suboptimal assignment is either to a new room with less than the target number of users per room (**TARGET_USERS_PER_ROOM**) or to a room that will be overfilled because it already has at least the target number of users.
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyMaxSubAssign/WAIT_TIME`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyMaxSubAssign/30`
+* Command: `curl -X PUT SERVER_ADDRESS/subAssignWait/WAIT_TIME`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/subAssignWait/30`
 
 
-**MAX_WAIT_TIME_UNTIL_GIVE_UP** = 5 * 60
+**MAX_WAIT_TIME_UNTIL_GIVE_UP** = `5 * 60`
 
 * The maximum amount of time a user will wait for a room assignment before the request for a room assignment times out. 
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyMaxGiveUp/WAIT_TIME`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyMaxGiveUp/300`
+* Command: `curl -X PUT SERVER_ADDRESS/giveUpWait/WAIT_TIME`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/giveUpWait/300`
 
 
-**MAX_ROOM_AGE_FOR_NEW_USERS** 10 * 60
+**MAX_ROOM_AGE_FOR_NEW_USERS** = `10 * 60`
 
 * The maximum age of a room that can still be assigned new users. I.e., a room with less than **MAX_USERS_PER_ROOM** users that was created less than or equal to **MAX_ROOM_AGE_FOR_NEW_USERS** seconds ago could still be assigned new users. 
-* Command: `curl -X PUT SERVER_ADDRESS/lobbyMaxRoomAge/MAX_ROOM_AGE`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/lobbyMaxRoomAge/600`
+* Command: `curl -X PUT SERVER_ADDRESS/maxRoomAge/MAX_ROOM_AGE`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/maxRoomAge/600`
+
+
+**REQUEST_PREFIX** = `https://ope.sailplatform.org/api/v1`
+
+* The prefix of the URL to send session requests to the server. E.g., `https://ope.sailplatform.org/api/v1`
+* Important: For the prefix to be sent and received successfully, some characters must be encoded. E.g.:
+   * ":" => %3A
+   * "/" => %252F
+* Command: `curl -X PUT SERVER_ADDRESS/requestPrefix/PREFIX`
+* E.g.: `curl -X PUT "https://bazaar.lti.cs.cmu.edu/requestPrefix/https://bazaar.lti.cs.cmu.edu/requestPrefix/"https%3A%252F%252Fope.sailplatform.org%252Fapi%252Fv1"`
+
+
+**Namespace** = `default`
+
+* The namespace to be used in requests to the server. For instance, for the Sail() Kubernetes server, the namespace is `default`.
+* Command: `curl -X PUT SERVER_ADDRESS/namespace/NAMESPACE`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/namespace/default`
+
+
+**PRINT ROOMS**
+
+* Print out a list of the current room assignments.
+* Command: `curl -X PUT SERVER_ADDRESS/printRooms`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/printRooms`
+
+
+**PRINT VALUES**
+
+* Print out a list of the current values of the parameters on this page, plus the commands to change them. Also prints additional commands like `deleteRoom`, `deleteUser`, `printRooms`, and 'printValues`.
+* Command: `curl -X PUT SERVER_ADDRESS/printValues`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/printValues`
 
 
