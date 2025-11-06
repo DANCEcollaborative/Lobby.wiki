@@ -118,7 +118,7 @@ These commands could be useful, for instance, if we want to let the last singlet
 
 **PRINT VALUES**
 
-* Print out a list of the current values of the parameters on this page, plus the commands to change them. Also prints additional commands like `deleteRoom`, `deleteUser`, `printRooms`, and 'printValues`.
+* Print out a list of the current values of the parameters on this page, plus the endpoints to change them. Also prints additional commands like `deleteRoom`, `deleteUser`, `printRooms`, and `printValues`.
 * Command: `curl -X PUT SERVER_ADDRESS/printValues`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/printValues`
 
