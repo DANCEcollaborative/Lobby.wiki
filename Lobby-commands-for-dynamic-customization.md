@@ -47,12 +47,7 @@ These commands could be useful, for instance, if we want to let the last singlet
 * Deletes a user from the Lobby database. The primary reason to delete a user is so that Lobby can re-assign the user to a different room in the near term. **Note**: The user must also be deleted within the Kubernetes system before the user tries to login again in order for re-assignment to take work. Over a longer term -- currently, 120 minutes -- Lobby will delete the user from its database anyway so that the user can be reassigned. Before a user has been deleted from the Lobby database, Lobby will reassign a user to the same room where they were previously assigned in order to handle a user logging out and back in again while their session is in progress.
 * Command: `curl -X PUT SERVER_ADDRESS/deleteUser/<username>`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteUser/user000-at-andrew-cmu-edu`.
- 
-**Update module slug** = (varies widely)
 
-* Changes the module slug used for new room assignments. The module slug value is typically unique for each activity and semester.
-* Command: `curl -X PUT SERVER_ADDRESS/moduleSlug/<module slug>`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/moduleSlug/ope-learn-domain-ana-ucm5hl6q`.
 
 
 ***
@@ -63,23 +58,34 @@ These commands could be useful, for instance, if we want to let the last singlet
 
 **MAX_WAIT_TIME_FOR_SUBOPTIMAL_ASSIGNMENT** = `30`
 
-* The maximum amount of time a user will wait before being assigned suboptimally if such an assignment is possible. A suboptimal assignment is either to a new room with less than the target number of users per room (**TARGET_USERS_PER_ROOM**) or to a room that will be overfilled because it already has at least the target number of users.
+* The maximum amount of time, in seconds, that a user will wait before being assigned suboptimally if such an assignment is possible. A suboptimal assignment is either to a new room with less than the target number of users per room (**TARGET_USERS_PER_ROOM**) or to a room that will be overfilled because it already has at least the target number of users.
 * Command: `curl -X PUT SERVER_ADDRESS/subAssignWait/WAIT_TIME`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/subAssignWait/30`
 
 
 **MAX_WAIT_TIME_UNTIL_GIVE_UP** = `5 * 60`
 
-* The maximum amount of time a user will wait for a room assignment before the request for a room assignment times out. 
+* The maximum amount of time, in seconds, that a user will wait for a room assignment before the request for a room assignment times out. 
 * Command: `curl -X PUT SERVER_ADDRESS/giveUpWait/WAIT_TIME`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/giveUpWait/300`
 
 
 **MAX_ROOM_AGE_FOR_NEW_USERS** = `10 * 60`
 
-* The maximum age of a room that can still be assigned new users. I.e., a room with less than **MAX_USERS_PER_ROOM** users that was created less than or equal to **MAX_ROOM_AGE_FOR_NEW_USERS** seconds ago could still be assigned new users. 
+* The maximum age of a room, in seconds, that can still be assigned new users. I.e., a room with less than **MAX_USERS_PER_ROOM** users that was created less than or equal to **MAX_ROOM_AGE_FOR_NEW_USERS** seconds ago could still be assigned new users. 
 * Command: `curl -X PUT SERVER_ADDRESS/maxRoomAge/MAX_ROOM_AGE`
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/maxRoomAge/600`
+
+
+***
+
+
+## SERVER CONTEXT 
+**Update module slug** = (varies widely)
+
+* Changes the module slug used for new room assignments. The module slug value is typically unique for each activity and semester.
+* Command: `curl -X PUT SERVER_ADDRESS/moduleSlug/<module slug>`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/moduleSlug/ope-learn-domain-ana-ucm5hl6q`.
 
 
 **REQUEST_PREFIX** = `https://ope.sailplatform.org/api/v1`
@@ -99,6 +105,10 @@ These commands could be useful, for instance, if we want to let the last singlet
 * E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/namespace/default`
 
 
+***
+
+
+## INFORMATIONAL
 **PRINT ROOMS**
 
 * Print out a list of the current room assignments.
