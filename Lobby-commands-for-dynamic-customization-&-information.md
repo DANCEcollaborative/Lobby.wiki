@@ -33,12 +33,13 @@ These commands could be useful, for instance, if we want to let the last singlet
  
 **Delete a Room** -- Use with great caution. 
 
-* Deletes a room along with the room's users, from the Lobby database. The primary reason to delete a room is so that Lobby can re-assign the room's users to a different room in the near term. **Note**: The users must also be deleted within the Kubernetes system before they try to login again in order for re-assignment to work. Over a longer term -- currently, 130 minutes -- Lobby will delete the room and its users from its database anyway so that users can be reassigned. Before a room has been deleted from the Lobby database, Lobby will reassign users to the same room where they were previously assigned in order to handle users logging out and back in again while their session is in progress.
+* Deletes a room along with the room's users, from the Lobby database. The primary reason to delete a room is so that Lobby can re-assign the room's users to a different room in the near term. 
+* **Important Note**: The users must be deleted **both** within the Lobby and *within the Kubernetes system* before they try to login again in order for re-assignment to work. Over a longer term -- currently, 130 minutes -- Lobby will delete the room and its users from its database anyway so that users can be reassigned. Before a room has been deleted from the Lobby database, Lobby will reassign users to the same room where they were previously assigned in order to handle users logging out and back in again while their session is in progress.
 * Command: `curl -X PUT SERVER_ADDRESS/deleteRoom/<roomname>`
-* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room0000`. The \<roomname\> value is the name that Lobby uses, which is the suffix of the longer room name that the Sail() server uses. E.g., for Lobby room name `room0000`, the Sail() server might use room name `ope-learn-domain-ana-ucm5hl6q-room0000` (this is the module slug name followed by the room name).  
-* Sample for deleting a room -- say, opesession name `ope-learn-practice-7mfej2fo-room0000` -- on both the Kubernetes system and Lobby:
-    * `kubectl delete opesession ope-learn-practice-7mfej2fo-room0000`
-    * `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room0000`
+* E.g.: `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room0000`. The \<roomname\> value is the name that Lobby uses, which is the suffix of the longer room name that the Sail() server uses. E.g., for Lobby room name `room0000`, the Sail() server might use room name `ope-learn-practice-7mfej2fo-room0000` (this is the module slug name followed by the room name).  
+* Sample for deleting a room -- say, opesession name `ope-learn-practice-7mfej2fo-room0000` -- **on both the Kubernetes system and Lobby**:
+   1. `kubectl delete opesession ope-learn-practice-7mfej2fo-room0000`
+   2. `curl -X PUT https://bazaar.lti.cs.cmu.edu/deleteRoom/room0000`
  
 
  
