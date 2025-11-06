@@ -1,4 +1,4 @@
-### Following are some `curl` commands for dynamically customizing the Lobby's behavior, along with brief explanations.
+### Following are some `curl` commands for dynamically customizing the Lobby's behavior, along with brief explanations, plus a couple of commands for simply getting the Lobby's state.
 
 These commands could be useful, for instance, if we want to let the last singleton user do a session on her/his own, or alternatively, if we want the user to be added to a room that is already overfilled. There can be interactions between the parameters, and new values will stay in place until either they are changed again or the Lobby is restarted, so use them carefully, if at all.
 
